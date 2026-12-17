@@ -14,6 +14,9 @@ This implementation contains additional improvements to the sound generation inc
 
 The original binary format for the pipe models and the organ configuration has been translated (partially) to JSON.
 
+> **Note:** This is a modified fork of [Archie3d/aeolus_plugin](https://github.com/Archie3d/aeolus_plugin), created as a class final project to add practical, real-time organ registration controls for modern DAWs and MuseScore Studio 4 without relying on the 32-step sequencer or legacy two-message CC 98 pairs[cite: 2]. Planned additions include dynamic `AudioParameterBool` host automation and lock-free `std::atomic<uint64_t>` state serialization parsed from `organ_config.json`, a selectable MIDI control matrix (Legacy CC 98, Direct Stateless CCs, velocity-gated keyswitches, and atomic bitmask SysEx), and a Target Division selector paired with a compact, single-division UI (~280×450 px) designed to tile side-by-side. *Original project documentation follows below.*
+
+---
 ## Implementation notes
 
 This project takes only `addsynth` and `rankwave` modules from the original implementation (the source's been modified though). These modules describe the 64-harmonics additive synth and organ pipes wavetables generation. Plus this repo includes the original `ae0` files that contain the harmonics tables for various pipes in binary format (these are embedded into the plugin's resources). All the new pipe models are encoded in equivalent JSON format.
@@ -76,3 +79,7 @@ When compiling, make sure to pull all the submodules recursively:
 ```shell
 git submodule update --init --recursive
 ```
+
+# kmw3kx progress notes
+
+12/17/26 - Officially cloned & have started working. Initial goal is to dig into the code, and ensure that it builds correctly. 
