@@ -567,3 +567,6 @@ Here's what I've ended up with for the set registry & global settings json's:
 ```
 
 Note that I left the defaults in for the sake of changing as little as possible.
+
+Now, I've started on adding in the keyswitch behavior in parallel to everything already going on. It looks like there's other keyswitch behavior already made, but it seems to be routed in the control change behavior, and won't work w/ musescores note-based keyswitches.
+

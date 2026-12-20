@@ -202,7 +202,7 @@
     ],
 
     "sequencer": {
-        "backward_key": 22,
-        "forward_key": 23
+        "backward_key": 126,
+        "forward_key": 127
     }
 }

@@ -309,6 +309,10 @@ public:
      * Handle note-on events.
      */
     void noteOn(int note, int midiChannel);
+    /**
+     * kmw3kx - helper function inside noteOnfor keyswitch stop toggling
+     */
+    bool handleKeyswitchStop(int note, int midiChannel);
 
     /**
      * Handle note-off events.
