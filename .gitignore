@@ -2,3 +2,5 @@
 build
 Builds
 JuceLibraryCode
+.vs/
+out/

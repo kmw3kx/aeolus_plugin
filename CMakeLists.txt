@@ -24,7 +24,7 @@ if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>" CACHE STRING "Runtime Library")
 endif()
 
-option(WITH_ASIO "Enable ASIO audio interface" ON)
+option(WITH_ASIO "Enable ASIO audio interface" OFF)
 
 option(WITH_MULTIBUS_OUTPUT "Enable multibus output" OFF)
 
