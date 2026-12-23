@@ -570,3 +570,6 @@ Note that I left the defaults in for the sake of changing as little as possible.
 
 Now, I've started on adding in the keyswitch behavior in parallel to everything already going on. It looks like there's other keyswitch behavior already made, but it seems to be routed in the control change behavior, and won't work w/ musescores note-based keyswitches.
 
+OK! It is working! yay!
+
+More development could be done to add audio params for a daw, plus configurations so that the mapping for aeolus can be configured in the json (for the sake of emulating particular organs and what they have available). There's also significant latency, where the first note for a pulled stop doesn't speak. This could be easily fixed in the final render by nudging any midi note below ~30.

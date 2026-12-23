@@ -744,7 +744,7 @@ bool Engine::handleKeyswitchStop(int note, int midiChannel)
         if (! midi::matchChannelToMask(division->getMIDIChannelsMask(), midiChannel))
             continue;
 
-        if (stopIndex < division->numStops())
+        if (stopIndex < division->getStopsCount())
         {
             division->enableStop(stopIndex, enable);
             handled = true;
