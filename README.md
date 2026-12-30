@@ -14,7 +14,7 @@ This implementation contains additional improvements to the sound generation inc
 
 The original binary format for the pipe models and the organ configuration has been translated (partially) to JSON.
 
-> **Note:** This is a modified fork of [Archie3d/aeolus_plugin](https://github.com/Archie3d/aeolus_plugin), created as a class final project to add practical, real-time organ registration controls for modern DAWs and MuseScore Studio 4 without relying on the 32-step sequencer or legacy two-message CC 98 pairs[cite: 2]. Planned additions include dynamic `AudioParameterBool` host automation and lock-free `std::atomic<uint64_t>` state serialization parsed from `organ_config.json`, a selectable MIDI control matrix (Legacy CC 98, Direct Stateless CCs, velocity-gated keyswitches, and atomic bitmask SysEx), and a Target Division selector paired with a compact, single-division UI (~280×450 px) designed to tile side-by-side. *Original project documentation follows below.*
+> **Note:** This is a modified fork of [Archie3d/aeolus_plugin](https://github.com/Archie3d/aeolus_plugin), created as a class final project to add better automatic/sequenced organ registration controls for MuseScore Studio 4 by intercepting keyswitches created via staff text. This implementation is described [below in `#musescore`.](musescore) *Original project documentation follows below.*
 
 ---
 ## Implementation notes
@@ -25,10 +25,14 @@ The rest and the most of the code (including voicing, spatialisation, reverb, et
 
 The convolution reverb uses impulse responses from the [Open AIR](https://www.openair.hosted.york.ac.uk/) project database.
 
-## MIDI Control
+## MIDI_Control
 Sequencer steps are controlled via the program change messages sent on the control MIDI channel (program `0 `corresponds to the first step of the sequencer, `1` - to the second and so on).
 > In a DAW you may use `Program` parameter to control the sequencer steps.
-> Another way to control the sequencer is via key switches (MIDI notes). The default configuration uses keys `22` and `23` to control the sequencer. These can be changed via the organ configuration file (multiple keys can be assigned for forward and backward actions).
+> Another way to control the sequencer is via key switches (MIDI notes). The default configuration uses keys **`126` and `127`** (since the default 22 & 23 are used for the musescore implementation) to control the sequencer. These can be changed via the organ configuration file (multiple keys can be assigned for forward and backward actions).
+
+### Musescore
+
+kmw3kx's edits add compatibility with a [community Musescore plugin by eakwarren](https://github.com/eakwarren/KeyswitchCreator) that "automates the creation of keyswitch notes for VST instruments." While this works for articuation symbols, this implementation largely focuses on staff text. 
 
 ### CCs:
 - `CC 1` modulation wheel enables/disables tremulant
